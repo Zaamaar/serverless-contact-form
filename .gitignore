@@ -1,0 +1,19 @@
+# Dependencies - these get reinstalled with npm install
+node_modules/
+
+# Serverless Framework build files
+.serverless/
+
+# Environment files - never commit these
+.env
+.env.local
+
+# Mac system files
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# AWS credentials - never commit these
+.aws/

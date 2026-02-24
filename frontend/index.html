@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+  <script src="https://www.google.com/recaptcha/api.js?render=6LcfmXUsAAAAAHbV3oSgLqfIcWoyXZa_-vTSo7AA"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0f1e;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: #64748b;
+      font-size: 15px;
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #0a0f1e;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #f1f5f9;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #334155;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    input.error, textarea.error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 12px;
+      color: #334155;
+      margin-top: 4px;
+      transition: color 0.2s;
+    }
+
+    .char-counter.warning {
+      color: #f59e0b;
+    }
+
+    .char-counter.limit {
+      color: #ef4444;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button:hover:not(:disabled) {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .status.success {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #10b981;
+      display: block;
+    }
+
+    .status.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #ef4444;
+      display: block;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #1e293b;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    .grecaptcha-badge {
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">Get in touch</div>
+    <h1>Let's <span>work together</span></h1>
+    <p class="subtitle">Fill out the form below and we'll get back to you within 24 hours.</p>
+
+    <div class="card">
+      <form id="contactForm" novalidate>
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Jane Smith"
+            maxlength="100"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="jane@company.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Tell us about your project..."
+            maxlength="2000"
+            required
+          ></textarea>
+          <div class="char-counter" id="charCounter">0 / 2000</div>
+        </div>
+
+        <button type="submit" id="submitBtn">
+          <div class="spinner" id="spinner"></div>
+          <span id="btnText">Send Message</span>
+        </button>
+
+        <div class="status" id="status"></div>
+      </form>
+    </div>
+
+    <p class="footer-note">Protected by reCAPTCHA</p>
+  </div>
+
+  <script>
+    const SITE_KEY = '6LcfmXUsAAAAAHbV3oSgLqfIcWoyXZa_-vTSo7AA';
+    const API_URL = 'https://79cifb9m8l.execute-api.us-east-1.amazonaws.com/dev/submit';
+
+    // Character counter
+    const messageEl = document.getElementById('message');
+    const counterEl = document.getElementById('charCounter');
+
+    messageEl.addEventListener('input', () => {
+      const len = messageEl.value.length;
+      counterEl.textContent = `${len} / 2000`;
+      counterEl.className = 'char-counter';
+      if (len > 1600) counterEl.classList.add('warning');
+      if (len > 1900) counterEl.classList.add('limit');
+    });
+
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const btn      = document.getElementById('submitBtn');
+      const spinner  = document.getElementById('spinner');
+      const btnText  = document.getElementById('btnText');
+      const status   = document.getElementById('status');
+      const name     = document.getElementById('name');
+      const email    = document.getElementById('email');
+      const message  = document.getElementById('message');
+
+      // Clear previous errors
+      [name, email, message].forEach(el => el.classList.remove('error'));
+      status.className = 'status';
+      status.textContent = '';
+
+      // Client-side validation
+      let hasError = false;
+      if (name.value.trim().length < 2) {
+        name.classList.add('error');
+        hasError = true;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.classList.add('error');
+        hasError = true;
+      }
+      if (message.value.trim().length < 10) {
+        message.classList.add('error');
+        hasError = true;
+      }
+      if (hasError) {
+        status.className = 'status error';
+        status.textContent = 'Please fix the highlighted fields above.';
+        return;
+      }
+
+      // Loading state
+      btn.disabled = true;
+      spinner.style.display = 'block';
+      btnText.textContent = 'Sending...';
+
+      try {
+        // Get reCAPTCHA token
+        const captchaToken = await grecaptcha.execute(SITE_KEY, { action: 'contact_form' });
+
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name.value.trim(),
+            email: email.value.trim(),
+            message: message.value.trim(),
+            captchaToken
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          status.className = 'status success';
+          status.textContent = '✓ Message sent! We\'ll be in touch within 24 hours.';
+          e.target.reset();
+          counterEl.textContent = '0 / 2000';
+        } else {
+          status.className = 'status error';
+          status.textContent = data.error || data.errors?.join(', ') || 'Something went wrong.';
+        }
+
+      } catch (err) {
+        status.className = 'status error';
+        status.textContent = 'Network error. Please try again.';
+      } finally {
+        btn.disabled = false;
+        spinner.style.display = 'none';
+        btnText.textContent = 'Send Message';
+      }
+    });
+  </script>
+</body>
+</html>
